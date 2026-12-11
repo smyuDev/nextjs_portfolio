@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f2;
+  --foreground: #25251f;
 }
 
 @theme inline {
@@ -12,15 +12,51 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.hero-wash {
+  isolation: isolate;
+  background: transparent;
+}
+
+.hero-wash::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse at 82% 44%, rgb(231 101 72 / 12%), transparent 37%),
+    radial-gradient(ellipse at 18% 88%, rgb(183 198 164 / 24%), transparent 38%),
+    #faf8f2;
+}
+
+.skill-chip {
+  border: 1px solid rgb(65 78 56 / 12%);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 52%);
+  padding: 0.45rem 0.7rem;
+}
+
+::selection {
+  background: #ef6849;
+  color: white;
+}
+
+.section-label {
+  color: #858278;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
 }
